@@ -102,9 +102,6 @@
         .faq-question span { font-size: 1.5rem; line-height: 1; transition: 0.3s; }
         .faq-item.active .faq-question span { transform: rotate(45deg); }
 
-        #legalModal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:2000; overflow-y:auto; padding:50px 8%; }
-        .legal-box { max-width:800px; margin:0 auto; background:var(--card-bg); padding:40px; border-radius:24px; border:1px solid var(--border); position:relative; }
-
         footer { padding: 80px 8% 40px; text-align: center; color: var(--text-dim); }
         .footer-link { color: var(--text-dim); text-decoration: none; transition: 0.2s; cursor: pointer; }
 
@@ -163,7 +160,7 @@
                 <div class="app-screen">
                     <div class="screen-top">Community Pulse</div>
                     <div style="flex-grow:1; display:flex; flex-direction:column; align-items:center; justify-content:center;">
-                        <div style="font-size: 4rem; color: var(--emerald); font-weight: 800; line-height: 1;" id="live-hearts">• 3</div>
+                        <div style="font-size: 4rem; color: var(--emerald); line-height: 1; margin-bottom: 12px;" aria-hidden="true">♥</div>
                         <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.7rem; color: var(--text-dim);">Hearts Striving Together</p>
                     </div>
                 </div>
@@ -226,7 +223,7 @@
 
             <div class="faq-item">
                 <div class="faq-question">Is my private data secure and what is actually captured? <span>+</span></div>
-                <div class="faq-answer">Your privacy is an Amanah (trust). We only capture data required for your journey: account email, prayer streaks, and habit logs. Your progress is encrypted and <strong>never</strong> shared or sold. We do not track browser history or any off-app activity.</div>
+                <div class="faq-answer">Your privacy is an Amanah (trust). Without signing in, your prayers, streaks and notes stay on your phone. If you sign in, they are backed up to our Google Firebase database, encrypted in transit and in storage. We <strong>never</strong> sell your data, and we do not track your browser history or activity in other apps. Our <a href="privacy.html" style="color:var(--emerald);">Privacy Policy</a> lists everything we collect and the services we use.</div>
             </div>
 
             <div class="faq-item">
@@ -247,8 +244,8 @@
         <a href="https://docs.google.com/forms/d/e/1FAIpQLScvD3NwJgKy-ggpozN5mrW4punDpX7BlxRrLzjyWgrdIFI3CA/viewform?usp=dialog" target="_blank" class="btn-main">Apply to Test Now</a>
         
         <div style="margin-top: 60px; font-size: 0.8rem; letter-spacing: 1px; color: var(--text-dim);">
-            <span onclick="showLegal('privacy')" class="footer-link">Privacy Policy</span> | 
-            <span onclick="showLegal('terms')" class="footer-link">Terms of Use</span>
+            <a href="privacy.html" class="footer-link">Privacy Policy</a> | 
+            <a href="terms.html" class="footer-link">Terms of Use</a>
         </div>
         
         <div style="margin-top: 20px; font-size: 0.7rem; opacity:0.5;">
@@ -257,24 +254,7 @@
         </div>
     </footer>
 
-    <div id="legalModal">
-        <div class="legal-box">
-            <button onclick="closeLegal()" style="position:absolute; top:20px; right:20px; background:none; border:none; color:white; font-size:1.5rem; cursor:pointer;">&times;</button>
-            <div id="legalContent"></div>
-        </div>
-    </div>
-
     <script>
-        // Heartbeat Logic
-        const heartsEl = document.getElementById('live-hearts');
-        setInterval(() => {
-            if(heartsEl) {
-                let current = parseInt(heartsEl.innerText.replace('• ', ''));
-                let change = Math.random() > 0.5 ? 1 : -1;
-                heartsEl.innerText = `• ${Math.max(1, current + change)}`;
-            }
-        }, 4000);
-
         // FAQ Accordion Logic
         document.querySelectorAll('.faq-question').forEach(question => {
             question.addEventListener('click', () => {
@@ -282,22 +262,6 @@
                 item.classList.toggle('active');
             });
         });
-
-        const legalData = {
-            privacy: `<h2 style="color:white; margin-bottom:20px;">Privacy Policy</h2><p>Your privacy is our priority. We encrypt your data and never share it with third parties.</p>`,
-            terms: `<h2 style="color:white; margin-bottom:20px;">Terms of Use</h2><p>Strivers is a spiritual tool for habit growth and communal support.</p>`
-        };
-
-        function showLegal(type) {
-            document.getElementById('legalContent').innerHTML = legalData[type];
-            document.getElementById('legalModal').style.display = 'block';
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeLegal() {
-            document.getElementById('legalModal').style.display = 'none';
-            document.body.style.overflow = 'auto';
-        }
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
